@@ -23,6 +23,11 @@
   .card h3 { margin:10px 0 6px; }
   .card p { color:#bdbdd0; line-height:1.5; }
   .card a { color:#ffd700; text-decoration:none; font-weight:600; }
+
+  #gameBox { position:relative; height:340px; background:#111122; border:2px solid #ffd700; border-radius:18px; overflow:hidden; touch-action:manipulation; }
+  #starBtn { position:absolute; font-size:48px; background:none; border:none; cursor:pointer; padding:6px; line-height:1; }
+  .gameBar { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:14px; font-size:18px; font-weight:700; }
+  #startBtn { padding:12px 24px; border:none; border-radius:999px; background:#ffd700; color:#111; font-weight:800; cursor:pointer; }
   footer { text-align:center; padding:30px 20px 50px; color:#77778f; }
 </style>
 </head>
@@ -53,6 +58,33 @@
       <div class="card"><div class="emoji">🚜</div><h3>Aakhri Minute Mein Truck Order Complete!</h3><p>Hay Day players hi samjhenge ye tension.</p><p><a href="https://youtube.com/shorts/93eivSNVxoU">Video dekho →</a></p></div>
     </div>
   </section>
+
+  <section>
+    <h2>⭐ Golden Star Catch Game</h2>
+    <p style="color:#bdbdd0;margin-bottom:14px;">30 second mein jitne zyada golden star pakdo, utna zyada score! Star har baar nayi jagah bhagega.</p>
+    <div class="gameBar"><span>Score: <span id="score">0</span></span><span>Time: <span id="time">30</span>s</span><span>Best: <span id="best">0</span></span><button id="startBtn">▶ Game Start karo</button></div>
+    <div id="gameBox"><button id="starBtn" aria-label="Golden star">⭐</button></div>
+    <p id="gameMsg" style="margin-top:14px;color:#ffd700;font-weight:700;"></p>
+  </section>
+<script>
+(function(){
+  var box=document.getElementById('gameBox'), star=document.getElementById('starBtn');
+  var scoreEl=document.getElementById('score'), timeEl=document.getElementById('time'), bestEl=document.getElementById('best'), msg=document.getElementById('gameMsg');
+  var score=0, time=30, playing=false, timer=null, best=+(localStorage.getItem('goldenStarBest')||0);
+  bestEl.textContent=best;
+  function move(){ var w=box.clientWidth-70, h=box.clientHeight-70; star.style.left=Math.random()*w+'px'; star.style.top=Math.random()*h+'px'; }
+  move();
+  star.addEventListener('click', function(){ if(!playing) return; score++; scoreEl.textContent=score; move(); });
+  document.getElementById('startBtn').addEventListener('click', function(){
+    score=0; time=30; playing=true; scoreEl.textContent=0; timeEl.textContent=30; msg.textContent='Pakdo star ko! ⭐'; move();
+    clearInterval(timer);
+    timer=setInterval(function(){ time--; timeEl.textContent=time; if(time<=0){ clearInterval(timer); playing=false;
+      if(score>best){ best=score; localStorage.setItem('goldenStarBest',best); bestEl.textContent=best; }
+      msg.textContent='Game over! Tumhara score: '+score+' ⭐ '+(score>=20?'Winner Winner! 🔥':score>=10?'Bahut badhiya!':'Phir try karo, ho jayega!');
+    }},1000);
+  });
+})();
+</script>
   <footer>⭐ Rohit Gaming — Roz subha 9 baje nayi AI story video!<br>© 2026 Rohit Rajput</footer>
 </body>
 </html>
