@@ -28,6 +28,11 @@
   #starBtn { position:absolute; font-size:48px; background:none; border:none; cursor:pointer; padding:6px; line-height:1; }
   .gameBar { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:14px; font-size:18px; font-weight:700; }
   #startBtn { padding:12px 24px; border:none; border-radius:999px; background:#ffd700; color:#111; font-weight:800; cursor:pointer; }
+
+  #raceCanvas { width:100%; height:420px; display:block; background:#0a0a1a; border:2px solid #ffd700; border-radius:18px; touch-action:none; }
+  .raceBtns { display:flex; gap:14px; margin-top:14px; }
+  .raceBtns button { flex:1; padding:16px; font-size:24px; border:none; border-radius:14px; background:#1a1a2e; color:#ffd700; font-weight:800; cursor:pointer; }
+  #raceStart { padding:12px 24px; border:none; border-radius:999px; background:#ffd700; color:#111; font-weight:800; cursor:pointer; }
   footer { text-align:center; padding:30px 20px 50px; color:#77778f; }
 </style>
 </head>
@@ -83,6 +88,91 @@
       msg.textContent='Game over! Tumhara score: '+score+' ⭐ '+(score>=20?'Winner Winner! 🔥':score>=10?'Bahut badhiya!':'Phir try karo, ho jayega!');
     }},1000);
   });
+})();
+</script>
+
+  <section>
+    <h2>🏎️ 3D Golden Racer</h2>
+    <p style="color:#bdbdd0;margin-bottom:14px;">3D race game! Car ko left-right karke aane wali cars se bacho. Speed badhti jayegi. Phone par neeche wale buttons ya screen swipe karo.</p>
+    <div class="gameBar"><span>Score: <span id="raceScore">0</span></span><span>Best: <span id="raceBest">0</span></span><button id="raceStart">▶ 3D Race Start karo</button></div>
+    <canvas id="raceCanvas" width="700" height="420"></canvas>
+    <div class="raceBtns"><button id="raceLeft">◀ Left</button><button id="raceRight">Right ▶</button></div>
+    <p id="raceMsg" style="margin-top:14px;color:#ffd700;font-weight:700;"></p>
+  </section>
+<script>
+(function(){
+  var cv=document.getElementById('raceCanvas'), ctx=cv.getContext('2d');
+  var scoreEl=document.getElementById('raceScore'), bestEl=document.getElementById('raceBest'), msg=document.getElementById('raceMsg');
+  var W=cv.width,H=cv.height,horizon=150;
+  var lane=0,targetLane=0,playing=false,score=0,speed=6,frame=0,obstacles=[],best=+(localStorage.getItem('goldenRacerBest')||0);
+  bestEl.textContent=best;
+  function laneX(l,z){ var scale=1/(1+z*0.045); return W/2 + l*170*scale; }
+  function projY(z){ var scale=1/(1+z*0.045); return horizon + (H-horizon)*scale; }
+  function drawCar(x,y,s,color,emoji){
+    ctx.fillStyle=color;
+    ctx.beginPath(); ctx.roundRect(x-42*s,y-58*s,84*s,58*s,14*s); ctx.fill();
+    ctx.fillStyle='#111'; ctx.beginPath(); ctx.roundRect(x-30*s,y-92*s,60*s,42*s,12*s); ctx.fill();
+    ctx.fillStyle='#9fd8ff'; ctx.beginPath(); ctx.roundRect(x-24*s,y-86*s,48*s,26*s,8*s); ctx.fill();
+    ctx.fillStyle='#111';
+    [-46,30].forEach(function(dx){ ctx.beginPath(); ctx.roundRect(x+dx*s,y-22*s,16*s,24*s,5*s); ctx.fill(); });
+    ctx.fillStyle='#fff6a0';
+    [-30,18].forEach(function(dx){ ctx.beginPath(); ctx.arc(x+dx*s,y-14*s,6*s,0,7); ctx.fill(); });
+    if(emoji){ ctx.font=(30*s)+'px serif'; ctx.textAlign='center'; ctx.fillText(emoji,x,y-96*s); }
+  }
+  function draw(){
+    var sky=ctx.createLinearGradient(0,0,0,horizon); sky.addColorStop(0,'#05051a'); sky.addColorStop(1,'#3a2a6a');
+    ctx.fillStyle=sky; ctx.fillRect(0,0,W,horizon);
+    ctx.font='34px serif'; ctx.textAlign='center'; ctx.fillText('🌙',620,52);
+    ctx.fillStyle='#ffd700';
+    for(var i=0;i<40;i++){ ctx.fillRect((i*97)%W,(i*53)%120,2,2); }
+    ctx.fillStyle='#0d2b16'; ctx.fillRect(0,horizon,W,H-horizon);
+    // road trapezoid
+    ctx.fillStyle='#222233'; ctx.beginPath();
+    ctx.moveTo(W/2-55,horizon); ctx.lineTo(W/2+55,horizon); ctx.lineTo(W/2+300,H); ctx.lineTo(W/2-300,H); ctx.closePath(); ctx.fill();
+    // lane lines moving toward viewer
+    ctx.strokeStyle='#ffd700'; ctx.lineWidth=5;
+    [-0.5,0.5].forEach(function(l){
+      for(var z=0;z<26;z+=3){ var zz=z-((frame*speed*0.12)%3); if(zz<0)continue;
+        ctx.beginPath(); ctx.moveTo(laneX(l,zz+1.4),projY(zz+1.4)); ctx.lineTo(laneX(l,zz),projY(zz)); ctx.stroke(); }
+    });
+    // obstacles far to near
+    obstacles.slice().sort(function(a,b){return b.z-a.z;}).forEach(function(o){
+      var sc=1/(1+o.z*0.045); drawCar(laneX(o.lane,o.z),projY(o.z),sc*1.15,o.color,'');
+    });
+    lane += (targetLane-lane)*0.18;
+    drawCar(laneX(lane,0),H-18,1.25,'#ffb700','⭐');
+    if(!playing){ ctx.fillStyle='rgba(0,0,0,0.45)'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#ffd700'; ctx.font='bold 38px sans-serif'; ctx.textAlign='center';
+      ctx.fillText('🏎️ 3D GOLDEN RACER',W/2,H/2); }
+  }
+  function loop(){
+    if(!playing) return;
+    frame++; score+=Math.round(speed/3); scoreEl.textContent=score;
+    speed=6+score/900;
+    if(frame%55===0) obstacles.push({lane:[-1,0,1][Math.floor(Math.random()*3)],z:24,color:['#e33','#36c','#3c6','#c3c'][Math.floor(Math.random()*4)]});
+    obstacles.forEach(function(o){ o.z-=speed*0.035; });
+    for(var i=0;i<obstacles.length;i++){ var o=obstacles[i];
+      if(o.z<0.6 && o.z>-0.6 && Math.abs(o.lane-targetLane)<0.5){ gameOver(); return; } }
+    obstacles=obstacles.filter(function(o){return o.z>-2;});
+    draw(); requestAnimationFrame(loop);
+  }
+  function gameOver(){ playing=false; draw();
+    if(score>best){ best=score; localStorage.setItem('goldenRacerBest',best); bestEl.textContent=best; }
+    msg.textContent='💥 Crash ho gaya! Score: '+score+' — phir try karo, Rohit!';
+  }
+  function move(d){ targetLane=Math.max(-1,Math.min(1,targetLane+d)); if(!playing) draw(); }
+  document.getElementById('raceLeft').addEventListener('click',function(){move(-1);});
+  document.getElementById('raceRight').addEventListener('click',function(){move(1);});
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft')move(-1); if(e.key==='ArrowRight')move(1); });
+  var touchX=null;
+  cv.addEventListener('touchstart',function(e){ touchX=e.touches[0].clientX; },{passive:true});
+  cv.addEventListener('touchend',function(e){ if(touchX===null)return; var dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>25) move(dx>0?1:-1); touchX=null; },{passive:true});
+  document.getElementById('raceStart').addEventListener('click',function(){
+    score=0; speed=6; frame=0; obstacles=[]; lane=0; targetLane=0; playing=true;
+    scoreEl.textContent=0; msg.textContent='Bacho cars se! 🏎️💨'; loop();
+  });
+  draw();
 })();
 </script>
   <footer>⭐ Rohit Gaming — Roz subha 9 baje nayi AI story video!<br>© 2026 Rohit Rajput</footer>
