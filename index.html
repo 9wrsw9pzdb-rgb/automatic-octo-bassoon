@@ -3,95 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rohit Gaming — The Golden Star</title>
+<title>Rohit Gaming — The Golden Star | BGMI, Minecraft, Hay Day Stories</title>
+<meta name="description" content="Rohit Gaming (The Golden Star) ki official website. Roz subah 9 baje aur shaam 7 baje nayi gaming story video, free online games aur gaming poster service.">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', system-ui, sans-serif; }
-  body { background:#0b0b14; color:#f5f5f5; min-height:100vh; }
-  .hero { text-align:center; padding:70px 20px 40px; background:radial-gradient(circle at 50% 0%, #3b2a6d 0%, #0b0b14 65%); }
-  .star { font-size:64px; }
-  h1 { font-size:clamp(36px,8vw,64px); letter-spacing:1px; background:linear-gradient(90deg,#ffd700,#ff8c00,#ffd700); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .tag { color:#bdbdd0; margin-top:10px; font-size:18px; }
-  .buttons { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
-  .btn { padding:14px 28px; border-radius:999px; text-decoration:none; font-weight:700; color:#fff; }
-  .yt { background:#ff0033; }
-  .ig { background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf); }
-  section { max-width:900px; margin:0 auto; padding:36px 20px; }
-  h2 { font-size:28px; margin-bottom:18px; color:#ffd700; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-  .card { background:#171726; border:1px solid #2b2b44; border-radius:16px; padding:22px; }
-  .card .emoji { font-size:36px; }
-  .card h3 { margin:10px 0 6px; }
-  .card p { color:#bdbdd0; line-height:1.5; }
-  .card a { color:#ffd700; text-decoration:none; font-weight:600; }
+  :root{
+    --bg:#0a0c10; --surface:#12151d; --surface-2:#171b25; --border:#232936;
+    --text:#eceef2; --muted:#9aa3b2; --accent:#d9a62e; --accent-dark:#b8891f;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
 
-  #gameBox { position:relative; height:340px; background:#111122; border:2px solid #ffd700; border-radius:18px; overflow:hidden; touch-action:manipulation; }
-  #starBtn { position:absolute; font-size:48px; background:none; border:none; cursor:pointer; padding:6px; line-height:1; }
-  .gameBar { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:14px; font-size:18px; font-weight:700; }
-  #startBtn { padding:12px 24px; border:none; border-radius:999px; background:#ffd700; color:#111; font-weight:800; cursor:pointer; }
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(10,12,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;gap:28px;height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:800;font-size:18px;letter-spacing:.3px}
+  .brand .mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#141414;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
+  .brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase}
+  nav.links{display:flex;gap:22px;margin-left:auto}
+  nav.links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:600}
+  nav.links a:hover{color:var(--text)}
+  .nav-cta{margin-left:6px}
+  @media(max-width:760px){nav.links{display:none}.nav-cta{margin-left:auto}}
 
-  #raceCanvas { width:100%; height:420px; display:block; background:#0a0a1a; border:2px solid #ffd700; border-radius:18px; touch-action:none; }
-  .raceBtns { display:flex; gap:14px; margin-top:14px; }
-  .raceBtns button { flex:1; padding:16px; font-size:24px; border:none; border-radius:14px; background:#1a1a2e; color:#ffd700; font-weight:800; cursor:pointer; }
-  #raceStart { padding:12px 24px; border:none; border-radius:999px; background:#ffd700; color:#111; font-weight:800; cursor:pointer; }
-  footer { text-align:center; padding:30px 20px 50px; color:#77778f; }
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+  .btn-primary{background:var(--accent);color:#141414}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-outline{background:transparent;color:var(--text);border-color:var(--border)}
+  .btn-outline:hover{border-color:var(--muted)}
+  .btn-sm{padding:9px 18px;font-size:14px}
 
-  .gcanvas{width:100%;max-width:700px;height:auto;display:block;margin:0 auto;background:#111122;border:2px solid #ffd700;border-radius:18px;touch-action:none}
-  .pad{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-  .pad button,.poll button{padding:12px 20px;border:0;border-radius:999px;background:#ffd700;color:#111;font-weight:800;cursor:pointer}
+  /* Hero */
+  .hero{padding:84px 0 64px;border-bottom:1px solid var(--border);background:radial-gradient(720px 340px at 18% -60px,rgba(217,166,46,.13),transparent 65%)}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  h1{font-size:clamp(38px,6vw,58px);line-height:1.12;font-weight:800;letter-spacing:-.5px}
+  h1 .gold{color:var(--accent)}
+  .hero p.lead{color:var(--muted);font-size:18px;max-width:620px;margin-top:18px}
+  .hero .buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+  .stats{display:flex;gap:0;flex-wrap:wrap;margin-top:48px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .stat{flex:1 1 180px;padding:20px 24px;border-right:1px solid var(--border)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-size:22px;font-weight:800}
+  .stat span{color:var(--muted);font-size:14px}
+
+  /* Sections */
+  section{padding:64px 0 8px}
+  .sec-head{margin-bottom:28px}
+  .sec-head .eyebrow{margin-bottom:8px}
+  h2{font-size:30px;font-weight:800;letter-spacing:-.3px}
+  .sec-head p{color:var(--muted);margin-top:8px;max-width:640px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .card:hover{border-color:#313a4d}
+  .chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(217,166,46,.4);border-radius:999px;padding:3px 10px;margin-bottom:14px}
+  .card h3{font-size:18px;font-weight:700;margin-bottom:8px;line-height:1.35}
+  .card p{color:var(--muted);font-size:15px}
+  .card p + p{margin-top:10px}
+  .card a.watch{color:var(--accent);text-decoration:none;font-weight:700;font-size:15px}
+  .card a.watch:hover{text-decoration:underline}
+
+  /* Poster */
+  .poster{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  @media(max-width:760px){.poster{grid-template-columns:1fr}}
+  .price-card{background:linear-gradient(160deg,var(--surface-2),var(--surface));border:1px solid rgba(217,166,46,.45);border-radius:var(--radius);padding:28px;text-align:center}
+  .price-card .amount{font-size:46px;font-weight:800;color:var(--accent);line-height:1}
+  .price-card .per{color:var(--muted);font-size:14px;margin:8px 0 20px}
+  .steps{list-style:none;counter-reset:step}
+  .steps li{counter-increment:step;color:var(--muted);padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--border);font-size:15px}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);color:var(--accent);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .steps b{color:var(--text)}
+
+  /* Games */
+  .game{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:20px}
+  .game h3{font-size:21px;font-weight:800}
+  .game .desc{color:var(--muted);font-size:15px;margin:6px 0 18px;max-width:640px}
+  .gameBar{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-bottom:16px;font-size:15px;color:var(--muted)}
+  .gameBar b{color:var(--text);font-size:17px}
+  .gameBar button{margin-left:auto;padding:11px 22px;border:none;border-radius:10px;background:var(--accent);color:#141414;font-weight:800;font-size:15px;cursor:pointer}
+  .gameBar button:hover{background:var(--accent-dark)}
+  @media(max-width:560px){.gameBar button{margin-left:0;width:100%}}
+  .gameMsg{margin-top:14px;color:var(--accent);font-weight:700;min-height:24px}
+  #gameBox{position:relative;height:340px;background:#0d1017;border:1px solid var(--border);border-radius:12px;overflow:hidden;touch-action:manipulation}
+  #starBtn{position:absolute;font-size:46px;background:none;border:none;cursor:pointer;padding:6px;line-height:1}
+  #raceCanvas{width:100%;height:420px;display:block;background:#0d1017;border:1px solid var(--border);border-radius:12px;touch-action:none}
+  .raceBtns{display:flex;gap:12px;margin-top:12px}
+  .raceBtns button{flex:1;padding:15px;font-size:16px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);font-weight:700;cursor:pointer}
+  .raceBtns button:active{border-color:var(--accent)}
+  .gcanvas{width:100%;max-width:700px;height:auto;display:block;margin:0 auto;background:#0d1017;border:1px solid var(--border);border-radius:12px;touch-action:none}
+  .pad{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .pad button{padding:12px 22px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);font-weight:700;font-size:15px;cursor:pointer}
+  .pad button:active{border-color:var(--accent)}
   .memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:0 auto}
-  .memCard{aspect-ratio:1;font-size:34px;border:2px solid #ffd700;border-radius:14px;background:#241b4d;color:#fff;cursor:pointer}
-  .memCard.open{background:#ffd700}.memCard.done{background:#1d7a3a;opacity:.85}
-  .fb input,.fb textarea{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #444;background:#0f0f1e;color:#fff;font-size:16px}
-  .poll{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.poll button{background:#2b2b44;color:#ffd700;border:1px solid #ffd700}
+  .memCard{aspect-ratio:1;font-size:34px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--muted);cursor:pointer}
+  .memCard.open{background:rgba(217,166,46,.18);border-color:var(--accent)}
+  .memCard.done{background:rgba(46,140,80,.25);border-color:#2e8c50;opacity:.9}
+
+  /* Feedback */
+  .fb .card{padding:28px}
+  .poll{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .poll button{padding:10px 18px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);color:var(--text);font-weight:600;font-size:14px;cursor:pointer}
+  .poll button:hover{border-color:var(--accent);color:var(--accent)}
+  .fb input,.fb textarea{width:100%;padding:14px 16px;margin:8px 0;border-radius:10px;border:1px solid var(--border);background:#0d1017;color:var(--text);font-size:16px;font-family:inherit}
+  .fb input:focus,.fb textarea:focus{outline:none;border-color:var(--accent)}
+  .fb .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .fb .note{color:var(--muted);font-size:14px;margin-top:14px}
+
+  /* Footer */
+  footer{margin-top:72px;border-top:1px solid var(--border);background:#080a0e;padding:48px 0 36px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+  footer h4{font-size:14px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  footer p,footer li{color:var(--muted);font-size:15px}
+  footer ul{list-style:none}
+  footer li{margin-bottom:9px}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  .foot-bottom{margin-top:36px;padding-top:22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#6b7382;font-size:14px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4732449461898042" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZNR0MX4R6D"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZNR0MX4R6D');</script>
 </head>
 <body>
-  <div class="hero">
-    <div class="star">⭐</div>
-    <h1>ROHIT GAMING</h1>
-    <p class="tag">The Golden Star • Gaming video creator 🎮</p>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="mark">RG</span><span>Rohit Gaming<small>The Golden Star</small></span></a>
+    <nav class="links">
+      <a href="#videos">Videos</a>
+      <a href="#games">Games</a>
+      <a href="#poster">Poster Service</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="https://youtube.com/@iamgolden20">YouTube Subscribe</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Gaming Video Creator</p>
+    <h1>Rohit Gaming<br><span class="gold">The Golden Star</span></h1>
+    <p class="lead">BGMI, Minecraft, Hay Day aur horror gaming stories — roz subah 9 baje aur shaam 7 baje nayi short story video. Yahan latest videos dekho, free games khelo aur apna gaming poster banwao.</p>
     <div class="buttons">
-      <a class="btn yt" href="https://youtube.com/@iamgolden20">▶ YouTube par Subscribe karo</a>
-      <a class="btn ig" href="https://instagram.com/the_golden_star007">📸 Instagram par Follow karo</a>
+      <a class="btn btn-primary" href="https://youtube.com/@iamgolden20">YouTube par Subscribe karo</a>
+      <a class="btn btn-outline" href="https://instagram.com/the_golden_star007">Instagram par Follow karo</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>Roz 2 Videos</b><span>Subah 9 baje aur shaam 7 baje</span></div>
+      <div class="stat"><b>5 Free Games</b><span>Website par hi khelo, bina download</span></div>
+      <div class="stat"><b>Poster Rs.99</b><span>Apni photo se pro gaming poster</span></div>
     </div>
   </div>
-  <section>
-    <h2>🔥 Mere Games</h2>
-    <div class="cards">
-      <div class="card"><div class="emoji">🎯</div><h3>BGMI / PUBG</h3><p>Clutch moments, epic fights aur Winner Winner wali jeet.</p></div>
-      <div class="card"><div class="emoji">⛏️</div><h3>Minecraft</h3><p>Diamond hunt, farm aur adventure stories.</p></div>
-      <div class="card"><div class="emoji">🚜</div><h3>Hay Day</h3><p>Level 41 farm — truck orders aur level up ki race.</p></div>
-      <div class="card"><div class="emoji">👻</div><h3>Horror Stories</h3><p>Bhutiya kahaniyan jo raat ko neend uda dein.</p></div>
+</div>
+
+<main class="wrap">
+
+  <section id="channels">
+    <div class="sec-head">
+      <p class="eyebrow">Content</p>
+      <h2>Mere Games aur Stories</h2>
+      <p>Har roz alag game, alag kahani — jo pasand aaye, wahi dekho.</p>
     </div>
-  </section>
-  <section>
-    <h2>🎬 Latest Videos</h2>
     <div class="cards">
-      <div class="card"><div class="emoji">🍳</div><h3>Sirf Ek Pan Se Chicken Dinner!</h3><p>Ek pan, pura match — chicken dinner ho gaya!</p><p><a href="https://youtube.com/shorts/1A67Sfl13oE">Video dekho →</a></p></div>
-      <div class="card"><div class="emoji">🎄</div><h3>Crystal Ball Phenki, Christmas Tree Ug Gaya!</h3><p>BGMI Snow Festival mein crystal ball ka kamaal!</p><p><a href="https://youtube.com/shorts/WzQAKe28ByE">Video dekho →</a></p></div>
-      <div class="card"><div class="emoji">😱</div><h3>Aakhri HP Par Jeet Gaya!</h3><p>1 HP par match jeetna possible hai?</p><p><a href="https://youtube.com/shorts/Xq6vk1NUa1w">Video dekho →</a></p></div>
-      <div class="card"><div class="emoji">👻</div><h3>Raat 12 Baje Haveli Mein Payal Ki Awaaz!</h3><p>Band kamre ka darwaza khud khul gaya...</p><p><a href="https://youtube.com/shorts/zSH9xiu9g-Y">Video dekho →</a></p></div>
-      <div class="card"><div class="emoji">🚜</div><h3>Aakhri Minute Mein Truck Order Complete!</h3><p>Hay Day players hi samjhenge ye tension.</p><p><a href="https://youtube.com/shorts/93eivSNVxoU">Video dekho →</a></p></div>
+      <div class="card"><span class="chip">BGMI / PUBG</span><h3>Battle Royale Action</h3><p>Clutch moments, epic fights aur Winner Winner wali jeet.</p></div>
+      <div class="card"><span class="chip">Minecraft</span><h3>Adventure Stories</h3><p>Diamond hunt, farm aur adventure stories.</p></div>
+      <div class="card"><span class="chip">Hay Day</span><h3>Farm Life</h3><p>Level 41 farm — truck orders aur level up ki race.</p></div>
+      <div class="card"><span class="chip">Horror</span><h3>Bhutiya Kahaniyan</h3><p>2D animated horror stories jo raat ko neend uda dein.</p></div>
     </div>
   </section>
 
-  <section>
-    <h2>🎨 Gaming Poster Service</h2>
+  <section id="videos">
+    <div class="sec-head">
+      <p class="eyebrow">YouTube</p>
+      <h2>Latest Videos</h2>
+      <p>Sabse nayi story videos — poori playlist YouTube channel par milegi.</p>
+    </div>
     <div class="cards">
-      <div class="card"><div class="emoji">🔥</div><h3>Apna BGMI Style Poster Banwao!</h3><p>Apni photo bhejo, main bana dunga pro gamer style poster — DP, Instagram post ya YouTube banner ke liye. Sirf Rs.99 mein!</p><p><a href="https://www.instagram.com/super_stars_funclub/">Order ke liye Instagram DM karo: "POSTER" @super_stars_funclub →</a></p></div>
+      <div class="card"><span class="chip">BGMI Story</span><h3>Sirf Ek Pan Se Chicken Dinner!</h3><p>Ek pan, pura match — chicken dinner ho gaya!</p><p><a class="watch" href="https://youtube.com/shorts/1A67Sfl13oE">Video dekho &rarr;</a></p></div>
+      <div class="card"><span class="chip">BGMI Snow Festival</span><h3>Crystal Ball Phenki, Christmas Tree Ug Gaya!</h3><p>BGMI Snow Festival mein crystal ball ka kamaal!</p><p><a class="watch" href="https://youtube.com/shorts/WzQAKe28ByE">Video dekho &rarr;</a></p></div>
+      <div class="card"><span class="chip">BGMI Story</span><h3>Aakhri HP Par Jeet Gaya!</h3><p>1 HP par match jeetna possible hai?</p><p><a class="watch" href="https://youtube.com/shorts/Xq6vk1NUa1w">Video dekho &rarr;</a></p></div>
+      <div class="card"><span class="chip">Horror Story</span><h3>Raat 12 Baje Haveli Mein Payal Ki Awaaz!</h3><p>Band kamre ka darwaza khud khul gaya...</p><p><a class="watch" href="https://youtube.com/shorts/zSH9xiu9g-Y">Video dekho &rarr;</a></p></div>
+      <div class="card"><span class="chip">Hay Day</span><h3>Aakhri Minute Mein Truck Order Complete!</h3><p>Hay Day players hi samjhenge ye tension.</p><p><a class="watch" href="https://youtube.com/shorts/93eivSNVxoU">Video dekho &rarr;</a></p></div>
     </div>
   </section>
 
-  <section>
-    <h2>⭐ Golden Star Catch Game</h2>
-    <p style="color:#bdbdd0;margin-bottom:14px;">30 second mein jitne zyada golden star pakdo, utna zyada score! Star har baar nayi jagah bhagega.</p>
-    <div class="gameBar"><span>Score: <span id="score">0</span></span><span>Time: <span id="time">30</span>s</span><span>Best: <span id="best">0</span></span><button id="startBtn">▶ Game Start karo</button></div>
-    <div id="gameBox"><button id="starBtn" aria-label="Golden star">⭐</button></div>
-    <p id="gameMsg" style="margin-top:14px;color:#ffd700;font-weight:700;"></p>
+  <section id="poster">
+    <div class="sec-head">
+      <p class="eyebrow">Service</p>
+      <h2>Gaming Poster Service</h2>
+      <p>Apni photo bhejo, pro gamer style poster banwao — DP, Instagram post ya YouTube banner ke liye.</p>
+    </div>
+    <div class="poster">
+      <div class="card">
+        <h3>Order kaise karein</h3>
+        <ol class="steps">
+          <li>Instagram par <b>@super_stars_funclub</b> ko DM karo: <b>"POSTER"</b></li>
+          <li>Apni <b>clear photo</b> aur <b>gaming naam</b> bhejo</li>
+          <li>Payment ke baad poster taiyaar karke bhej diya jayega</li>
+        </ol>
+      </div>
+      <div class="price-card">
+        <div class="amount">Rs.99</div>
+        <p class="per">Ek gaming poster ke liye</p>
+        <a class="btn btn-primary" href="https://www.instagram.com/super_stars_funclub/">Instagram DM karo: POSTER</a>
+      </div>
+    </div>
   </section>
+
+  <section id="games">
+    <div class="sec-head">
+      <p class="eyebrow">Play Online</p>
+      <h2>Free Games</h2>
+      <p>Paanch chhoti games, seedha browser mein — phone aur computer dono par chalti hain. Best score tumhare browser mein save hota hai.</p>
+    </div>
+
+    <div class="game">
+      <h3>Golden Star Catch</h3>
+      <p class="desc">30 second mein jitne zyada golden star pakdo, utna zyada score. Star har baar nayi jagah bhagega.</p>
+      <div class="gameBar"><span>Score: <b id="score">0</b></span><span>Time: <b id="time">30</b>s</span><span>Best: <b id="best">0</b></span><button id="startBtn">Game Start karo</button></div>
+      <div id="gameBox"><button id="starBtn" aria-label="Golden star">&#11088;</button></div>
+      <p id="gameMsg" class="gameMsg"></p>
+    </div>
 <script>
 (function(){
   var box=document.getElementById('gameBox'), star=document.getElementById('starBtn');
@@ -110,16 +249,17 @@
     }},1000);
   });
 })();
+
 </script>
 
-  <section>
-    <h2>🏎️ 3D Golden Racer</h2>
-    <p style="color:#bdbdd0;margin-bottom:14px;">3D race game! Car ko left-right karke aane wali cars se bacho. Speed badhti jayegi. Phone par neeche wale buttons ya screen swipe karo.</p>
-    <div class="gameBar"><span>Score: <span id="raceScore">0</span></span><span>Best: <span id="raceBest">0</span></span><button id="raceStart">▶ 3D Race Start karo</button></div>
-    <canvas id="raceCanvas" width="700" height="420"></canvas>
-    <div class="raceBtns"><button id="raceLeft">◀ Left</button><button id="raceRight">Right ▶</button></div>
-    <p id="raceMsg" style="margin-top:14px;color:#ffd700;font-weight:700;"></p>
-  </section>
+    <div class="game">
+      <h3>3D Golden Racer</h3>
+      <p class="desc">3D race game — car ko left-right karke aane wali cars se bacho. Speed badhti jayegi. Phone par neeche wale buttons ya screen swipe karo, computer par arrow keys.</p>
+      <div class="gameBar"><span>Score: <b id="raceScore">0</b></span><span>Best: <b id="raceBest">0</b></span><button id="raceStart">3D Race Start karo</button></div>
+      <canvas id="raceCanvas" width="700" height="420"></canvas>
+      <div class="raceBtns"><button id="raceLeft">&larr; Left</button><button id="raceRight">Right &rarr;</button></div>
+      <p id="raceMsg" class="gameMsg"></p>
+    </div>
 <script>
 (function(){
   var cv=document.getElementById('raceCanvas'), ctx=cv.getContext('2d');
@@ -195,18 +335,19 @@
   });
   draw();
 })();
-</script>
-  
 
-  <section>
-    <h2>🐍 Golden Snake Game</h2>
-    <div class="gameBar"><span>Score: <span id="snakeScore">0</span></span><span>Best: <span id="snakeBest">0</span></span><button id="snakeStart">▶ Snake Start karo</button></div>
-    <canvas id="snakeCanvas" class="gcanvas" width="600" height="600"></canvas>
-    <div class="pad"><button data-sdir="up">⬆ Upar</button><button data-sdir="left">⬅ Left</button><button data-sdir="down">⬇ Neeche</button><button data-sdir="right">Right ➡</button></div>
-    <p id="snakeMsg" style="margin-top:14px;color:#ffd700;font-weight:700;">⭐ Star khao, lamba bano! Swipe ya button use karo.</p>
-  </section>
-  <script>
-  (function(){var cv=document.getElementById('snakeCanvas'),ctx=cv.getContext('2d'),N=20,S=30,snake,dir,next,food,score=0,playing=false,timer=null,tx=null,ty=null;
+</script>
+
+    <div class="game">
+      <h3>Golden Snake</h3>
+      <p class="desc">Star khao, lamba bano — deewar ya khud se takrane par game over. Swipe ya buttons use karo.</p>
+      <div class="gameBar"><span>Score: <b id="snakeScore">0</b></span><span>Best: <b id="snakeBest">0</b></span><button id="snakeStart">Snake Start karo</button></div>
+      <canvas id="snakeCanvas" class="gcanvas" width="600" height="600"></canvas>
+      <div class="pad"><button data-sdir="up">&uarr; Upar</button><button data-sdir="left">&larr; Left</button><button data-sdir="down">&darr; Neeche</button><button data-sdir="right">Right &rarr;</button></div>
+      <p id="snakeMsg" class="gameMsg">Star khao, lamba bano! Swipe ya button use karo.</p>
+    </div>
+<script>
+(function(){var cv=document.getElementById('snakeCanvas'),ctx=cv.getContext('2d'),N=20,S=30,snake,dir,next,food,score=0,playing=false,timer=null,tx=null,ty=null;
   var sc=document.getElementById('snakeScore'),bs=document.getElementById('snakeBest'),msg=document.getElementById('snakeMsg');
   bs.textContent=localStorage.getItem('snakeBest')||0;
   function place(){food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)};}
@@ -226,17 +367,19 @@
   document.getElementById('snakeStart').addEventListener('click',function(){snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
    dir=next={x:1,y:0};score=0;sc.textContent=0;place();playing=true;msg.textContent='Chalo! ⭐ khao!';clearInterval(timer);timer=setInterval(step,140);draw();});
   snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir=next={x:1,y:0};place();draw();})();
-  </script>
+  
+</script>
 
-  <section>
-    <h2>🐦 Flappy Star Game</h2>
-    <div class="gameBar"><span>Score: <span id="flapScore">0</span></span><span>Best: <span id="flapBest">0</span></span><button id="flapStart">▶ Flappy Start karo</button></div>
-    <canvas id="flapCanvas" class="gcanvas" width="700" height="500"></canvas>
-    <div class="pad"><button id="flapBtn">⭐ Udo! (Tap)</button></div>
-    <p id="flapMsg" style="margin-top:14px;color:#ffd700;font-weight:700;">Tap karo, pipes ke beech se niklo!</p>
-  </section>
-  <script>
-  (function(){var cv=document.getElementById('flapCanvas'),ctx=cv.getContext('2d'),y,vy,pipes,score=0,playing=false,raf;
+    <div class="game">
+      <h3>Flappy Star</h3>
+      <p class="desc">Tap karo, pipes ke beech se niklo. Har pipe paar karne par ek point.</p>
+      <div class="gameBar"><span>Score: <b id="flapScore">0</b></span><span>Best: <b id="flapBest">0</b></span><button id="flapStart">Flappy Start karo</button></div>
+      <canvas id="flapCanvas" class="gcanvas" width="700" height="500"></canvas>
+      <div class="pad"><button id="flapBtn">Udo! (Tap)</button></div>
+      <p id="flapMsg" class="gameMsg">Tap karo, pipes ke beech se niklo!</p>
+    </div>
+<script>
+(function(){var cv=document.getElementById('flapCanvas'),ctx=cv.getContext('2d'),y,vy,pipes,score=0,playing=false,raf;
   var sc=document.getElementById('flapScore'),bs=document.getElementById('flapBest'),msg=document.getElementById('flapMsg');
   bs.textContent=localStorage.getItem('flapBest')||0;
   function draw(){var g=ctx.createLinearGradient(0,0,0,500);g.addColorStop(0,'#1b2a6d');g.addColorStop(1,'#0b0b14');
@@ -256,16 +399,18 @@
   document.getElementById('flapStart').addEventListener('click',function(){y=250;vy=0;pipes=[];score=0;sc.textContent=0;
    playing=true;msg.textContent='Udo! ⭐';cancelAnimationFrame(raf);loop();});
   y=250;pipes=[{x:450,top:150}];draw();})();
-  </script>
+  
+</script>
 
-  <section>
-    <h2>🧠 Memory Match Game</h2>
-    <div class="gameBar"><span>Moves: <span id="memMoves">0</span></span><span>Best: <span id="memBest">-</span></span><button id="memStart">▶ Naya Game</button></div>
-    <div class="memGrid" id="memGrid"></div>
-    <p id="memMsg" style="margin-top:14px;color:#ffd700;font-weight:700;">Ek jaise 2 card dhundho! 🎮</p>
-  </section>
-  <script>
-  (function(){var icons=['🎮','🏆','⭐','🚜','👻','💎','🏎️','🍳'],grid=document.getElementById('memGrid'),
+    <div class="game">
+      <h3>Memory Match</h3>
+      <p class="desc">Ek jaise do card dhundho — kam se kam moves mein saare pair milao.</p>
+      <div class="gameBar"><span>Moves: <b id="memMoves">0</b></span><span>Best: <b id="memBest">-</b></span><button id="memStart">Naya Game</button></div>
+      <div class="memGrid" id="memGrid"></div>
+      <p id="memMsg" class="gameMsg">Ek jaise 2 card dhundho!</p>
+    </div>
+<script>
+(function(){var icons=['🎮','🏆','⭐','🚜','👻','💎','🏎️','🍳'],grid=document.getElementById('memGrid'),
   mv=document.getElementById('memMoves'),bs=document.getElementById('memBest'),msg=document.getElementById('memMsg'),
   open=[],matched=0,moves=0,lock=false;
   bs.textContent=localStorage.getItem('memBest')||'-';
@@ -282,47 +427,107 @@
       else setTimeout(function(){open.forEach(function(c){c.classList.remove('open');c.textContent='❓';});open=[];lock=false;},700);}}); 
     grid.appendChild(b);});}
   document.getElementById('memStart').addEventListener('click',start);start();})();
-  </script>
+  
+</script>
+  </section>
 
   <section id="feedback" class="fb">
-    <h2>💬 Tumhe kya pasand hai?</h2>
+    <div class="sec-head">
+      <p class="eyebrow">Feedback</p>
+      <h2>Tumhe kya pasand hai?</h2>
+      <p>Batao konsi story ya konsa game chahiye — tumhara feedback seedha Rohit ko jayega.</p>
+    </div>
     <div class="card">
-      <p>Batao tumhe kya pasand hai, konsi story ya konsa game chahiye — tumhara feedback seedha Rohit ko jayega! ⭐</p>
       <div class="poll">
-        <button type="button" data-poll="Mujhe BGMI story sabse zyada pasand hai! 🎮">🎮 BGMI story</button>
-        <button type="button" data-poll="Mujhe Horror story sabse zyada pasand hai! 👻">👻 Horror story</button>
-        <button type="button" data-poll="Mujhe website ke Games sabse zyada pasand hain! 🕹️">🕹️ Games</button>
-        <button type="button" data-poll="Mujhe Gaming Poster service pasand hai! 🎨">🎨 Poster</button>
+        <button type="button" data-poll="Mujhe BGMI story sabse zyada pasand hai!">BGMI story</button>
+        <button type="button" data-poll="Mujhe Horror story sabse zyada pasand hai!">Horror story</button>
+        <button type="button" data-poll="Mujhe website ke Games sabse zyada pasand hain!">Games</button>
+        <button type="button" data-poll="Mujhe Gaming Poster service pasand hai!">Poster</button>
       </div>
       <input id="fbName" type="text" placeholder="Tumhara naam (optional)">
       <textarea id="fbText" rows="4" placeholder="Yahan likho — kya pasand hai, konsa game/story chahiye..."></textarea>
-      <div class="pad" style="justify-content:flex-start;">
-        <button type="button" id="fbSend">📩 Feedback bhejo</button>
-        <a class="btn ig" href="https://instagram.com/super_stars_funclub" target="_blank" rel="noopener">📷 Instagram DM karo</a>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="fbSend">Feedback bhejo</button>
+        <a class="btn btn-outline" href="https://instagram.com/super_stars_funclub" target="_blank" rel="noopener">Instagram DM karo</a>
       </div>
-      <p style="margin-top:10px;color:#bdbdd0;">"Feedback bhejo" dabane se tumhara email app khulega — wahan Send dabana, feedback Rohit ko mil jayega. Ya Instagram par DM kar do.</p>
+      <p class="note">"Feedback bhejo" dabane se tumhara email app khulega — wahan Send dabana, feedback Rohit ko mil jayega. Ya Instagram par DM kar do.</p>
     </div>
   </section>
-  <script>
-  (function(){var text=document.getElementById('fbText'),name=document.getElementById('fbName');
+<script>
+(function(){var text=document.getElementById('fbText'),name=document.getElementById('fbName');
   document.querySelectorAll('[data-poll]').forEach(function(b){b.addEventListener('click',function(){text.value=b.dataset.poll;text.focus();});});
   document.getElementById('fbSend').addEventListener('click',function(){
    var body=(name.value?('Naam: '+name.value+'\n\n'):'')+(text.value||'Mujhe Rohit Gaming pasand hai! ⭐');
    window.location.href='mailto:rohit834705655@gmail.com?subject='+encodeURIComponent('Rohit Gaming Website Feedback ⭐')+'&body='+encodeURIComponent(body);});})();
-  </script>
+  
+</script>
 
   <section id="about">
-    <h2>ℹ️ About</h2>
-    <div class="card"><p>Welcome to Rohit Gaming — The Golden Star! Yahan BGMI, Minecraft, Hay Day aur horror gaming stories milti hain. Roz subha 9 baje aur shaam 7 baje nayi short story video YouTube aur Instagram par aati hai. Website par aap mere latest videos dekh sakte ho, chhoti games khel sakte ho, aur apna gaming poster bhi banwa sakte ho.</p></div>
+    <div class="sec-head">
+      <p class="eyebrow">About</p>
+      <h2>Rohit Gaming ke baare mein</h2>
+    </div>
+    <div class="card"><p>Welcome to Rohit Gaming — The Golden Star. Yahan BGMI, Minecraft, Hay Day aur horror gaming stories milti hain. Roz subah 9 baje aur shaam 7 baje nayi short story video YouTube aur Instagram par aati hai. Website par aap latest videos dekh sakte hain, free games khel sakte hain, aur apna gaming poster bhi banwa sakte hain.</p></div>
   </section>
+
   <section id="contact">
-    <h2>📩 Contact</h2>
-    <div class="card"><p>Koi sawal, suggestion ya poster order ho to Instagram par DM karo:</p><p><a href="https://www.instagram.com/super_stars_funclub/">@super_stars_funclub</a> · <a href="https://instagram.com/the_golden_star007">@the_golden_star007</a></p><p>YouTube: <a href="https://youtube.com/@iamgolden20">Luffy Gaming (@iamgolden20)</a></p></div>
+    <div class="sec-head">
+      <p class="eyebrow">Contact</p>
+      <h2>Sampark karein</h2>
+    </div>
+    <div class="card">
+      <p>Koi sawal, suggestion ya poster order ho to Instagram par DM karo:</p>
+      <p><a href="https://www.instagram.com/super_stars_funclub/">@super_stars_funclub</a> &middot; <a href="https://instagram.com/the_golden_star007">@the_golden_star007</a></p>
+      <p>YouTube: <a href="https://youtube.com/@iamgolden20">Luffy Gaming (@iamgolden20)</a></p>
+    </div>
   </section>
+
   <section id="privacy">
-    <h2>🔒 Privacy Policy</h2>
-    <div class="card"><p>Ye website Rohit Gaming ki personal gaming website hai. Hum aapse koi personal jaankari (naam, email, password) collect nahi karte. Website par khelne wali games ka best score sirf aapke apne browser mein save hota hai.</p><p style="margin-top:10px;">Agar is website par Google AdSense ke ads chalu hote hain, to Google aur uske partners ads dikhane ke liye cookies use kar sakte hain. Cookies ki madad se aapki pasand ke hisaab se ads dikhaye ja sakte hain. Aap apne browser ki settings se cookies band kar sakte hain, aur Google ki ad settings mein jaakar personalized ads bhi band kar sakte hain.</p><p style="margin-top:10px;">YouTube aur Instagram ke links par click karne se aap un websites par chale jayenge, jahan unki apni privacy policy lagu hoti hai.</p></div>
+    <div class="sec-head">
+      <p class="eyebrow">Privacy</p>
+      <h2>Privacy Policy</h2>
+    </div>
+    <div class="card">
+      <p>Ye website Rohit Gaming ki personal gaming website hai. Hum aapse koi personal jaankari (naam, email, password) collect nahi karte. Website par khelne wali games ka best score sirf aapke apne browser mein save hota hai.</p>
+      <p>Agar is website par Google AdSense ke ads chalu hote hain, to Google aur uske partners ads dikhane ke liye cookies use kar sakte hain. Cookies ki madad se aapki pasand ke hisaab se ads dikhaye ja sakte hain. Aap apne browser ki settings se cookies band kar sakte hain, aur Google ki ad settings mein jaakar personalized ads bhi band kar sakte hain.</p>
+      <p>YouTube aur Instagram ke links par click karne se aap un websites par chale jayenge, jahan unki apni privacy policy lagu hoti hai.</p>
+    </div>
   </section>
-  <footer>⭐ Rohit Gaming — Roz subha 9 baje aur shaam 7 baje nayi AI story video!<br><a href="#feedback" style="color:#ffd700;">Feedback</a> · <a href="#about" style="color:#ffd700;">About</a> · <a href="#contact" style="color:#ffd700;">Contact</a> · <a href="#privacy" style="color:#ffd700;">Privacy Policy</a><br>© 2026 Rohit Rajput</footer>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#" style="margin-bottom:14px"><span class="mark">RG</span><span>Rohit Gaming<small>The Golden Star</small></span></a>
+        <p>Roz subah 9 baje aur shaam 7 baje nayi gaming story video — YouTube aur Instagram par.</p>
+      </div>
+      <div>
+        <h4>Website</h4>
+        <ul>
+          <li><a href="#videos">Latest Videos</a></li>
+          <li><a href="#games">Free Games</a></li>
+          <li><a href="#poster">Poster Service</a></li>
+          <li><a href="#feedback">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow karo</h4>
+        <ul>
+          <li><a href="https://youtube.com/@iamgolden20">YouTube — @iamgolden20</a></li>
+          <li><a href="https://instagram.com/the_golden_star007">Instagram — @the_golden_star007</a></li>
+          <li><a href="https://www.instagram.com/super_stars_funclub/">Instagram — @super_stars_funclub</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Rohit Rajput. All rights reserved.</span>
+      <span>Rohit Gaming — The Golden Star</span>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
