@@ -34,6 +34,15 @@
   .raceBtns button { flex:1; padding:16px; font-size:24px; border:none; border-radius:14px; background:#1a1a2e; color:#ffd700; font-weight:800; cursor:pointer; }
   #raceStart { padding:12px 24px; border:none; border-radius:999px; background:#ffd700; color:#111; font-weight:800; cursor:pointer; }
   footer { text-align:center; padding:30px 20px 50px; color:#77778f; }
+
+  .gcanvas{width:100%;max-width:700px;height:auto;display:block;margin:0 auto;background:#111122;border:2px solid #ffd700;border-radius:18px;touch-action:none}
+  .pad{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .pad button,.poll button{padding:12px 20px;border:0;border-radius:999px;background:#ffd700;color:#111;font-weight:800;cursor:pointer}
+  .memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:0 auto}
+  .memCard{aspect-ratio:1;font-size:34px;border:2px solid #ffd700;border-radius:14px;background:#241b4d;color:#fff;cursor:pointer}
+  .memCard.open{background:#ffd700}.memCard.done{background:#1d7a3a;opacity:.85}
+  .fb input,.fb textarea{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #444;background:#0f0f1e;color:#fff;font-size:16px}
+  .poll{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.poll button{background:#2b2b44;color:#ffd700;border:1px solid #ffd700}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4732449461898042" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZNR0MX4R6D"></script>
@@ -188,6 +197,120 @@
 })();
 </script>
   
+
+  <section>
+    <h2>🐍 Golden Snake Game</h2>
+    <div class="gameBar"><span>Score: <span id="snakeScore">0</span></span><span>Best: <span id="snakeBest">0</span></span><button id="snakeStart">▶ Snake Start karo</button></div>
+    <canvas id="snakeCanvas" class="gcanvas" width="600" height="600"></canvas>
+    <div class="pad"><button data-sdir="up">⬆ Upar</button><button data-sdir="left">⬅ Left</button><button data-sdir="down">⬇ Neeche</button><button data-sdir="right">Right ➡</button></div>
+    <p id="snakeMsg" style="margin-top:14px;color:#ffd700;font-weight:700;">⭐ Star khao, lamba bano! Swipe ya button use karo.</p>
+  </section>
+  <script>
+  (function(){var cv=document.getElementById('snakeCanvas'),ctx=cv.getContext('2d'),N=20,S=30,snake,dir,next,food,score=0,playing=false,timer=null,tx=null,ty=null;
+  var sc=document.getElementById('snakeScore'),bs=document.getElementById('snakeBest'),msg=document.getElementById('snakeMsg');
+  bs.textContent=localStorage.getItem('snakeBest')||0;
+  function place(){food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)};}
+  function draw(){ctx.fillStyle='#111122';ctx.fillRect(0,0,600,600);ctx.font='26px serif';ctx.fillText('⭐',food.x*S+2,food.y*S+26);
+   snake.forEach(function(p,i){ctx.fillStyle=i?'#ffd700':'#ff8c00';ctx.beginPath();ctx.roundRect(p.x*S+2,p.y*S+2,S-4,S-4,8);ctx.fill();});}
+  function end(){playing=false;clearInterval(timer);var b=+localStorage.getItem('snakeBest')||0;if(score>b){localStorage.setItem('snakeBest',score);bs.textContent=score;}
+   msg.textContent='Game over! Score '+score+' — phir try karo 🐍';}
+  function step(){dir=next;var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+   if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(function(p){return p.x===h.x&&p.y===h.y;}))return end();
+   snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;sc.textContent=score;place();}else snake.pop();draw();}
+  function setDir(d){var m={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},n=m[d];
+   if(n&&!(n.x===-dir.x&&n.y===-dir.y))next=n;}
+  document.querySelectorAll('[data-sdir]').forEach(function(b){b.addEventListener('click',function(){setDir(b.dataset.sdir);});});
+  cv.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  cv.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+   setDir(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));tx=ty=null;},{passive:true});
+  document.getElementById('snakeStart').addEventListener('click',function(){snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+   dir=next={x:1,y:0};score=0;sc.textContent=0;place();playing=true;msg.textContent='Chalo! ⭐ khao!';clearInterval(timer);timer=setInterval(step,140);draw();});
+  snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir=next={x:1,y:0};place();draw();})();
+  </script>
+
+  <section>
+    <h2>🐦 Flappy Star Game</h2>
+    <div class="gameBar"><span>Score: <span id="flapScore">0</span></span><span>Best: <span id="flapBest">0</span></span><button id="flapStart">▶ Flappy Start karo</button></div>
+    <canvas id="flapCanvas" class="gcanvas" width="700" height="500"></canvas>
+    <div class="pad"><button id="flapBtn">⭐ Udo! (Tap)</button></div>
+    <p id="flapMsg" style="margin-top:14px;color:#ffd700;font-weight:700;">Tap karo, pipes ke beech se niklo!</p>
+  </section>
+  <script>
+  (function(){var cv=document.getElementById('flapCanvas'),ctx=cv.getContext('2d'),y,vy,pipes,score=0,playing=false,raf;
+  var sc=document.getElementById('flapScore'),bs=document.getElementById('flapBest'),msg=document.getElementById('flapMsg');
+  bs.textContent=localStorage.getItem('flapBest')||0;
+  function draw(){var g=ctx.createLinearGradient(0,0,0,500);g.addColorStop(0,'#1b2a6d');g.addColorStop(1,'#0b0b14');
+   ctx.fillStyle=g;ctx.fillRect(0,0,700,500);ctx.fillStyle='#1d7a3a';
+   pipes.forEach(function(p){ctx.fillRect(p.x,0,70,p.top);ctx.fillRect(p.x,p.top+150,70,500-p.top-150);});
+   ctx.font='44px serif';ctx.fillText('⭐',110,y+15);}
+  function end(){playing=false;cancelAnimationFrame(raf);var b=+localStorage.getItem('flapBest')||0;
+   if(score>b){localStorage.setItem('flapBest',score);bs.textContent=score;}msg.textContent='Gir gaye! Score '+score+' — phir try karo ⭐';}
+  function loop(){if(!playing)return;vy+=0.45;y+=vy;
+   if(pipes.length===0||pipes[pipes.length-1].x<430)pipes.push({x:700,top:60+Math.random()*260,passed:false});
+   pipes.forEach(function(p){p.x-=3.4;if(!p.passed&&p.x+70<130){p.passed=true;score++;sc.textContent=score;}
+    if(150>p.x&&110<p.x+70&&(y-18<p.top||y+18>p.top+150))end();});
+   pipes=pipes.filter(function(p){return p.x>-80;});
+   if(y>485||y<15)end();draw();if(playing)raf=requestAnimationFrame(loop);}
+  function flap(){if(playing)vy=-8;}
+  cv.addEventListener('pointerdown',flap);document.getElementById('flapBtn').addEventListener('click',flap);
+  document.getElementById('flapStart').addEventListener('click',function(){y=250;vy=0;pipes=[];score=0;sc.textContent=0;
+   playing=true;msg.textContent='Udo! ⭐';cancelAnimationFrame(raf);loop();});
+  y=250;pipes=[{x:450,top:150}];draw();})();
+  </script>
+
+  <section>
+    <h2>🧠 Memory Match Game</h2>
+    <div class="gameBar"><span>Moves: <span id="memMoves">0</span></span><span>Best: <span id="memBest">-</span></span><button id="memStart">▶ Naya Game</button></div>
+    <div class="memGrid" id="memGrid"></div>
+    <p id="memMsg" style="margin-top:14px;color:#ffd700;font-weight:700;">Ek jaise 2 card dhundho! 🎮</p>
+  </section>
+  <script>
+  (function(){var icons=['🎮','🏆','⭐','🚜','👻','💎','🏎️','🍳'],grid=document.getElementById('memGrid'),
+  mv=document.getElementById('memMoves'),bs=document.getElementById('memBest'),msg=document.getElementById('memMsg'),
+  open=[],matched=0,moves=0,lock=false;
+  bs.textContent=localStorage.getItem('memBest')||'-';
+  function start(){var deck=icons.concat(icons).sort(function(){return Math.random()-.5;});
+   grid.innerHTML='';open=[];matched=0;moves=0;mv.textContent=0;lock=false;msg.textContent='Ek jaise 2 card dhundho! 🎮';
+   deck.forEach(function(icon){var b=document.createElement('button');b.className='memCard';b.textContent='❓';b.dataset.icon=icon;
+    b.addEventListener('click',function(){if(lock||b.classList.contains('open')||b.classList.contains('done'))return;
+     b.classList.add('open');b.textContent=icon;open.push(b);
+     if(open.length===2){moves++;mv.textContent=moves;lock=true;
+      if(open[0].dataset.icon===open[1].dataset.icon){open.forEach(function(c){c.classList.add('done');});matched+=2;open=[];lock=false;
+       if(matched===16){var best=+localStorage.getItem('memBest')||0;
+        if(!best||moves<best){localStorage.setItem('memBest',moves);bs.textContent=moves;}
+        msg.textContent='🎉 Jeet gaye! Sirf '+moves+' moves mein!';}}
+      else setTimeout(function(){open.forEach(function(c){c.classList.remove('open');c.textContent='❓';});open=[];lock=false;},700);}}); 
+    grid.appendChild(b);});}
+  document.getElementById('memStart').addEventListener('click',start);start();})();
+  </script>
+
+  <section id="feedback" class="fb">
+    <h2>💬 Tumhe kya pasand hai?</h2>
+    <div class="card">
+      <p>Batao tumhe kya pasand hai, konsi story ya konsa game chahiye — tumhara feedback seedha Rohit ko jayega! ⭐</p>
+      <div class="poll">
+        <button type="button" data-poll="Mujhe BGMI story sabse zyada pasand hai! 🎮">🎮 BGMI story</button>
+        <button type="button" data-poll="Mujhe Horror story sabse zyada pasand hai! 👻">👻 Horror story</button>
+        <button type="button" data-poll="Mujhe website ke Games sabse zyada pasand hain! 🕹️">🕹️ Games</button>
+        <button type="button" data-poll="Mujhe Gaming Poster service pasand hai! 🎨">🎨 Poster</button>
+      </div>
+      <input id="fbName" type="text" placeholder="Tumhara naam (optional)">
+      <textarea id="fbText" rows="4" placeholder="Yahan likho — kya pasand hai, konsa game/story chahiye..."></textarea>
+      <div class="pad" style="justify-content:flex-start;">
+        <button type="button" id="fbSend">📩 Feedback bhejo</button>
+        <a class="btn ig" href="https://instagram.com/super_stars_funclub" target="_blank" rel="noopener">📷 Instagram DM karo</a>
+      </div>
+      <p style="margin-top:10px;color:#bdbdd0;">"Feedback bhejo" dabane se tumhara email app khulega — wahan Send dabana, feedback Rohit ko mil jayega. Ya Instagram par DM kar do.</p>
+    </div>
+  </section>
+  <script>
+  (function(){var text=document.getElementById('fbText'),name=document.getElementById('fbName');
+  document.querySelectorAll('[data-poll]').forEach(function(b){b.addEventListener('click',function(){text.value=b.dataset.poll;text.focus();});});
+  document.getElementById('fbSend').addEventListener('click',function(){
+   var body=(name.value?('Naam: '+name.value+'\n\n'):'')+(text.value||'Mujhe Rohit Gaming pasand hai! ⭐');
+   window.location.href='mailto:rohit834705655@gmail.com?subject='+encodeURIComponent('Rohit Gaming Website Feedback ⭐')+'&body='+encodeURIComponent(body);});})();
+  </script>
+
   <section id="about">
     <h2>ℹ️ About</h2>
     <div class="card"><p>Welcome to Rohit Gaming — The Golden Star! Yahan BGMI, Minecraft, Hay Day aur horror gaming stories milti hain. Roz subha 9 baje aur shaam 7 baje nayi short story video YouTube aur Instagram par aati hai. Website par aap mere latest videos dekh sakte ho, chhoti games khel sakte ho, aur apna gaming poster bhi banwa sakte ho.</p></div>
@@ -200,6 +323,6 @@
     <h2>🔒 Privacy Policy</h2>
     <div class="card"><p>Ye website Rohit Gaming ki personal gaming website hai. Hum aapse koi personal jaankari (naam, email, password) collect nahi karte. Website par khelne wali games ka best score sirf aapke apne browser mein save hota hai.</p><p style="margin-top:10px;">Agar is website par Google AdSense ke ads chalu hote hain, to Google aur uske partners ads dikhane ke liye cookies use kar sakte hain. Cookies ki madad se aapki pasand ke hisaab se ads dikhaye ja sakte hain. Aap apne browser ki settings se cookies band kar sakte hain, aur Google ki ad settings mein jaakar personalized ads bhi band kar sakte hain.</p><p style="margin-top:10px;">YouTube aur Instagram ke links par click karne se aap un websites par chale jayenge, jahan unki apni privacy policy lagu hoti hai.</p></div>
   </section>
-  <footer>⭐ Rohit Gaming — Roz subha 9 baje aur shaam 7 baje nayi AI story video!<br><a href="#about" style="color:#ffd700;">About</a> · <a href="#contact" style="color:#ffd700;">Contact</a> · <a href="#privacy" style="color:#ffd700;">Privacy Policy</a><br>© 2026 Rohit Rajput</footer>
+  <footer>⭐ Rohit Gaming — Roz subha 9 baje aur shaam 7 baje nayi AI story video!<br><a href="#feedback" style="color:#ffd700;">Feedback</a> · <a href="#about" style="color:#ffd700;">About</a> · <a href="#contact" style="color:#ffd700;">Contact</a> · <a href="#privacy" style="color:#ffd700;">Privacy Policy</a><br>© 2026 Rohit Rajput</footer>
 </body>
 </html>
