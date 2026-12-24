@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://9wrsw9pzdb-rgb.github.io/sitemap.xml
